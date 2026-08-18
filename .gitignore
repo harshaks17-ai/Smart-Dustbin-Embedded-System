@@ -1,0 +1,25 @@
+# Build / generated files - never commit
+*.build/
+*.o
+*.elf
+*.hex
+*.bin
+*.eep
+*.map
+
+# Arduino IDE
+.vscode/
+.arduino*
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Secrets
+.env
+secrets.h

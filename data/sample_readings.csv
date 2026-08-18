@@ -1,0 +1,8 @@
+timestamp,hand_distance_cm,level_distance_cm,fill_percent,lid_state,alert
+0,25,30,0,CLOSED,OFF
+300,5,30,0,OPEN,OFF
+600,25,22.5,25,OPEN,OFF
+900,25,15,50,CLOSED,OFF
+1200,25,7.5,75,CLOSED,OFF
+1500,25,3,90,CLOSED,ON
+1800,25,2,93,CLOSED,ON

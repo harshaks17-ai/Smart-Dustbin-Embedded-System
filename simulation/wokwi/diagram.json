@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "author": "<Your Name>",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "us-hand", "top": 40, "left": 350, "attrs": { "distance": "25" } },
+    { "type": "wokwi-hc-sr04", "id": "us-level", "top": 180, "left": 350, "attrs": { "distance": "15" } },
+    { "type": "wokwi-servo", "id": "servo1", "top": 40, "left": 560, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buzzer1", "top": 180, "left": 560, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r-green", "top": 320, "left": 460, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r-red", "top": 320, "left": 560, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led-green", "top": 320, "left": 390, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led-red", "top": 320, "left": 650, "attrs": { "color": "red" } },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": 460, "left": 350, "attrs": { "pins": "i2c" } }
+  ],
+  "connections": [
+    [ "uno:9", "us-hand:TRIG", "green", [] ],
+    [ "uno:8", "us-hand:ECHO", "green", [] ],
+    [ "uno:7", "us-level:TRIG", "green", [] ],
+    [ "uno:6", "us-level:ECHO", "green", [] ],
+    [ "uno:10", "servo1:PWM", "blue", [] ],
+    [ "uno:5", "buzzer1:2", "orange", [] ],
+    [ "uno:4", "r-green:1", "green", [] ],
+    [ "r-green:2", "led-green:A", "green", [] ],
+    [ "led-green:C", "uno:GND.1", "black", [] ],
+    [ "uno:3", "r-red:1", "red", [] ],
+    [ "r-red:2", "led-red:A", "red", [] ],
+    [ "led-red:C", "uno:GND.1", "black", [] ],
+    [ "uno:5V", "us-hand:VCC", "red", [] ],
+    [ "uno:5V", "us-level:VCC", "red", [] ],
+    [ "uno:5V", "servo1:V+", "red", [] ],
+    [ "uno:5V", "lcd1:VCC", "red", [] ],
+    [ "uno:GND.1", "us-hand:GND", "black", [] ],
+    [ "uno:GND.1", "us-level:GND", "black", [] ],
+    [ "uno:GND.1", "servo1:GND", "black", [] ],
+    [ "uno:GND.1", "buzzer1:1", "black", [] ],
+    [ "uno:GND.1", "lcd1:GND", "black", [] ],
+    [ "uno:A4", "lcd1:SDA", "cyan", [] ],
+    [ "uno:A5", "lcd1:SCL", "purple", [] ]
+  ]
+}
